@@ -1,12 +1,6 @@
 # Md. Usha Khan — Portfolio
 
-**Chemistry Instructor · CS Developer · BUET · 10 Minute School**
-
-🌐 **Live:** https://portfolio-psi-eight-9g1elpxvis.vercel.app
-📧 mdushakhan007@gmail.com
-# Md. Usha Khan — Portfolio
-
-**Chemistry Instructor · CS Developer · BUET · 10 Minute School**
+**Full-Stack Developer · Chemistry Instructor · BUET CSE**
 
 🌐 **Live:** https://portfolio-psi-eight-9g1elpxvis.vercel.app
 📧 mdushakhan007@gmail.com
@@ -17,15 +11,14 @@
 ## Local Development
 
 1. Open the `portfolio/` folder in **VS Code**
-2. Install **Live Server** extension (by Ritwick Dey)
+2. Install the **Live Server** extension (by Ritwick Dey)
 3. Right-click `index.html` → **Open with Live Server**
-4. Opens at `http://127.0.0.1:5500`
 
 ---
 
 ## Update & Deploy
 
-Every time you make changes, run these 3 commands — Vercel auto-deploys in ~20 seconds:
+Every push to `main` auto-deploys on Vercel in ~20 seconds:
 
 ```powershell
 git add .
@@ -33,63 +26,45 @@ git commit -m "describe your change"
 git push
 ```
 
-**GitHub repo:** https://github.com/Usha0070/Portfolio  
+**After editing any CSS or JS file**, bump the `?v=` number on its `<link>`/`<script>` tag at the
+bottom/top of `index.html` (e.g. `?v=2026.10.20` → `?v=2026.11.02`) so returning visitors don't get a cached old copy.
+
 **Vercel dashboard:** https://vercel.com/dashboard
 
 ---
 
-## Contact Form (Formspree) ✅ Already live
+## Design
 
-- Form endpoint: `https://formspree.io/f/mdawaean`
-- Messages land directly in `mdushakhan007@gmail.com`
+One single UI (the old Instructor/Developer toggle was removed).
+
+| | |
+|---|---|
+| **Palette** | "Flame Test" — split-complementary colours from real flame-test emissions: Cu²⁺ blue-green `#14C8B4`, Sr²⁺ crimson `#FF4D6D`, Na⁺ amber `#FFB627` (+ K⁺ lilac, Ba²⁺ green for skill groups) on deep ink `#0B0F14`. Defined in OKLCH in `css/theme.css`; gradients interpolate in OKLCH. All text passes WCAG AA. |
+| **Fonts** | Bricolage Grotesque (display), Inter (body), JetBrains Mono (labels) |
+| **Motion** | GSAP 3.12.5 + ScrollTrigger and Lenis 1.1.13 smooth scroll, loaded from CDN (version-pinned) |
+| **Hero** | Canvas particle molecule that repels from the cursor and morphs into `</>` on scroll (`js/scenes.js`) |
+| **Signature sections** | Preloader with the "Uk" element tile · scroll-drawn experience timeline with filters · pinned horizontal project showcase (swipe on mobile) · Periodic Table of Skills · scroll-lit story quote |
+| **Accessibility** | Everything is readable without JS; `prefers-reduced-motion` gets a calm, static version |
+
+---
+
+## Contact Form (Formspree) ✅ Live
+
+- Endpoint: `https://formspree.io/f/mdawaean` → messages land in `mdushakhan007@gmail.com`
 - Free tier = 50 messages/month
-
-To change the endpoint: open `index.html` → find `action="https://formspree.io/f/mdawaean"` → replace the ID.
+- To change it: in `index.html`, find `action="https://formspree.io/f/mdawaean"` and replace the ID.
 
 ---
 
-## Google Search Indexing ✅ Already submitted
+## Google Search Indexing ✅ Submitted
 
-**Done:**
-- ✅ Google Search Console verified
+- ✅ Google Search Console verified (`google710df23056d5f7f3.html`)
 - ✅ Sitemap submitted (`sitemap.xml`)
-- ✅ Schema.org structured data, meta keywords, Open Graph tags in `index.html`
+- ✅ Schema.org structured data, meta keywords and Open Graph tags in `index.html`
 
-**Still to do — add your URL to these platforms (speeds up ranking significantly):**
-
-| Platform | Where |
-|---|---|
-| **LinkedIn** | Edit profile → Contact info → Website |
-| **GitHub** | github.com/Usha0070 → Edit profile → Website field |
-| **Instagram** | Edit profile → Bio → Website |
-| **YouTube (Chemputer Studio)** | Customise Channel → Basic Info → Links |
-| **Facebook Teaching Page** | About → Website |
-| **Twitter/X** | Edit profile → Website |
-
-**Expected search appearance timeline:**
-
-| Search term | Timeline |
-|---|---|
-| `mdushakhan007` | 1–2 weeks |
-| `Md Usha Khan BUET` | 2–4 weeks |
-| `Usha Khan Chemistry Instructor` | 3–5 weeks |
-| `Usha BUET CSE` | 3–6 weeks |
-
-Check progress: https://search.google.com/search-console → Performance
-
----
-
-## Mode Toggle
-
-The site has two modes switchable from the navbar:
-
-| | Instructor Mode | Developer Mode |
-|---|---|---|
-| Theme | Teal + Coral | Navy + Violet |
-| CV download | Teaching CV (PDF) | Developer CV (DOCX) |
-| YouTube link | Chemputer Studio | Personal YouTube |
-| Facebook link | Teaching Page | Personal Profile |
-| Canvas bg | Chemistry symbols | Code + binary |
+**Still to do — add the site URL to your profiles (backlinks speed up ranking):**
+LinkedIn (Contact info → Website) · GitHub (profile Website field) · Instagram bio ·
+YouTube Chemputer Studio (Customise Channel → Links) · Facebook Teaching Page (About → Website) · X profile.
 
 ---
 
@@ -97,241 +72,18 @@ The site has two modes switchable from the navbar:
 
 ```
 portfolio/
-├── index.html                      ← Full site (single page)
-├── robots.txt                      ← Allows Google to crawl
-├── sitemap.xml                     ← Tells Google your URL
-├── netlify.toml                    ← Deployment headers config
-├── google710df23056d5f7f3.html     ← Google Search Console verification
+├── index.html                      ← Whole site (single page) + SEO
+├── robots.txt / sitemap.xml        ← Search engine crawling
+├── vercel.json / netlify.toml      ← Deployment headers
+├── google710df23056d5f7f3.html     ← Search Console verification
 ├── css/
-│   ├── theme.css                   ← Variables, nav, mobile responsive
-│   └── sections.css                ← Per-section styles
+│   ├── theme.css                   ← Palette tokens, base, nav, menu, cursor, preloader, overlays
+│   └── sections.css                ← Hero, marquee, bento, timeline, projects, periodic table, gallery…
 ├── js/
-│   ├── main.js                     ← Toggle, form, gallery, FAB, mobile menu
-│   └── scenes.js                   ← Animated canvas backgrounds
+│   ├── main.js                     ← Smooth scroll, scroll animations, cursor, filters, modals, form
+│   └── scenes.js                   ← Hero particle molecule → code morph
 └── assets/
-    ├── favicon.ico                 ← Browser tab icon (multi-size)
-    ├── favicon-32.png              ← Browser tab icon (PNG)
-    ├── favicon-180.png             ← iPhone home screen icon
-    ├── Usha_Khan_Teaching_CV.pdf   ← Downloaded in Instructor mode
-    ├── Usha_Khan_Dev_CV.docx       ← Downloaded in Developer mode
-    └── images/
-        ├── img_hero.jpeg
-        ├── img_professional.png    ← Instructor mode hero photo
-        ├── img_buet_cse.png        ← Developer mode hero photo
-        ├── img_award.png           ← Notre Dame College award ceremony
-        └── ...gallery photos
-```
----
-# Md. Usha Khan — Portfolio
-
-**Chemistry Instructor · CS Developer · BUET · 10 Minute School**
-
-🌐 **Live:** https://portfolio-psi-eight-9g1elpxvis.vercel.app
-📧 mdushakhan007@gmail.com
-🐙 **GitHub:** https://github.com/Usha0070/Portfolio
-
----
-
-## Local Development
-
-1. Open the `portfolio/` folder in **VS Code**
-2. Install **Live Server** extension (by Ritwick Dey)
-3. Right-click `index.html` → **Open with Live Server**
-4. Opens at `http://127.0.0.1:5500`
-
----
-
-## Update & Deploy
-
-Every time you make changes, run these 3 commands — Vercel auto-deploys in ~20 seconds:
-
-```powershell
-git add .
-git commit -m "describe your change"
-git push
-```
-
-**GitHub repo:** https://github.com/Usha0070/Portfolio  
-**Vercel dashboard:** https://vercel.com/dashboard
-
----
-
-## Contact Form (Formspree) ✅ Already live
-
-- Form endpoint: `https://formspree.io/f/mdawaean`
-- Messages land directly in `mdushakhan007@gmail.com`
-- Free tier = 50 messages/month
-
-To change the endpoint: open `index.html` → find `action="https://formspree.io/f/mdawaean"` → replace the ID.
-
----
-
-## Google Search Indexing ✅ Already submitted
-
-**Done:**
-- ✅ Google Search Console verified
-- ✅ Sitemap submitted (`sitemap.xml`)
-- ✅ Schema.org structured data, meta keywords, Open Graph tags in `index.html`
-
-**Still to do — add your URL to these platforms (speeds up ranking significantly):**
-
-| Platform | Where |
-|---|---|
-| **LinkedIn** | Edit profile → Contact info → Website |
-| **GitHub** | github.com/Usha0070 → Edit profile → Website field |
-| **Instagram** | Edit profile → Bio → Website |
-| **YouTube (Chemputer Studio)** | Customise Channel → Basic Info → Links |
-| **Facebook Teaching Page** | About → Website |
-| **Twitter/X** | Edit profile → Website |
-
-**Expected search appearance timeline:**
-
-| Search term | Timeline |
-|---|---|
-| `mdushakhan007` | 1–2 weeks |
-| `Md Usha Khan BUET` | 2–4 weeks |
-| `Usha Khan Chemistry Instructor` | 3–5 weeks |
-| `Usha BUET CSE` | 3–6 weeks |
-
-Check progress: https://search.google.com/search-console → Performance
-
----
-
-## Mode Toggle
-
-The site has two modes switchable from the navbar:
-
-| | Instructor Mode | Developer Mode |
-|---|---|---|
-| Theme | Teal + Coral | Navy + Violet |
-| CV download | Teaching CV (PDF) | Developer CV (DOCX) |
-| YouTube link | Chemputer Studio | Personal YouTube |
-| Facebook link | Teaching Page | Personal Profile |
-| Canvas bg | Chemistry symbols | Code + binary |
-
----
-
-## File Structure
-
-```
-portfolio/
-├── index.html                      ← Full site (single page)
-├── robots.txt                      ← Allows Google to crawl
-├── sitemap.xml                     ← Tells Google your URL
-├── netlify.toml                    ← Deployment headers config
-├── google710df23056d5f7f3.html     ← Google Search Console verification
-├── css/
-│   ├── theme.css                   ← Variables, nav, mobile responsive
-│   └── sections.css                ← Per-section styles
-├── js/
-│   ├── main.js                     ← Toggle, form, gallery, FAB, mobile menu
-│   └── scenes.js                   ← Animated canvas backgrounds
-└── assets/
-    ├── favicon.ico                 ← Browser tab icon (multi-size)
-    ├── favicon-32.png              ← Browser tab icon (PNG)
-    ├── favicon-180.png             ← iPhone home screen icon
-    ├── Usha_Khan_Teaching_CV.pdf   ← Downloaded in Instructor mode
-    ├── Usha_Khan_Dev_CV.docx       ← Downloaded in Developer mode
-    └── images/
-        ├── img_hero.jpeg
-        ├── img_professional.png    ← Instructor mode hero photo
-        ├── img_buet_cse.png        ← Developer mode hero photo
-        ├── img_award.png           ← Notre Dame College award ceremony
-        └── ...gallery photos
-```
-## Local Development
-
-1. Open the `portfolio/` folder in **VS Code**
-2. Install **Live Server** extension (by Ritwick Dey)
-3. Right-click `index.html` → **Open with Live Server**
-4. Opens at `http://127.0.0.1:5500`
-
----
-
-## Update & Deploy
-
-Every time you make changes, run these 3 commands — Vercel auto-deploys:
-
-```powershell
-git add .
-git commit -m "describe your change"
-git push
-```
-
-Vercel picks up the push and goes live in ~20 seconds.
-
-**GitHub repo:** https://github.com/Usha0070/Portfolio
-**Vercel project:** https://vercel.com/dashboard
-
----
-
-## Contact Form (Formspree) ✅ Already configured
-
-Form is wired to `https://formspree.io/f/mdawaean`
-Messages go directly to `mdushakhan007@gmail.com`
-Free tier = 50 messages/month.
-
-If you ever need to change it:
-- Open `index.html` → find `action="https://formspree.io/f/mdawaean"`
-- Replace `mdawaean` with your new Formspree form ID
-
----
-
-## Google Search Indexing
-
-Your site has full SEO: meta keywords, Schema.org structured data, sitemap, robots.txt.
-
-**To appear for searches like "Md Usha Khan", "Usha BUET CSE", "Usha Chemistry Teacher":**
-
-### Step 1 — Google Search Console (do this once)
-1. Go to https://search.google.com/search-console
-2. Click **Add Property** → paste: `https://portfolio-psi-eight-9g1elpxvis.vercel.app`
-3. Choose **HTML tag** verification
-4. Copy the `<meta name="google-site-verification" ...>` tag it gives you
-5. Paste it in `index.html` right after `<head>` → save → `git add . && git commit -m "google verify" && git push`
-6. Back in Search Console → click **Verify**
-7. Go to **Sitemaps** → submit: `https://portfolio-psi-eight-9g1elpxvis.vercel.app/sitemap.xml`
-
-### Step 2 — Add your URL everywhere (backlinks = faster ranking)
-
-| Platform | Action |
-|---|---|
-| **LinkedIn** | Profile → Contact info → Website → paste live URL |
-| **GitHub** | Profile bio → paste URL, bio: "BUET CSE · Chemistry Instructor at 10 Minute School" |
-| **Instagram** | Bio → add URL |
-| **YouTube (Chemputer Studio)** | Channel → About → Links → add URL |
-| **Facebook Teaching Page** | About → Website → add URL |
-| **Twitter/X** | Profile → Website field → add URL |
-
-### Expected timeline
-| Search term | When |
-|---|---|
-| `mdushakhan007` | 1–2 weeks |
-| `Md Usha Khan BUET` | 2–4 weeks |
-| `Usha Khan Chemistry Instructor` | 3–5 weeks |
-| `Usha BUET CSE` | 3–6 weeks |
-
----
-
-## File Structure
-
-```
-portfolio/
-├── index.html              ← Full site (single page)
-├── robots.txt              ← Allows Google to crawl
-├── sitemap.xml             ← Tells Google your URL
-├── netlify.toml            ← Deployment config
-├── css/
-│   ├── theme.css           ← Variables, nav, mobile responsive
-│   └── sections.css        ← Section styles
-├── js/
-│   ├── main.js             ← Toggle, form, gallery, FAB
-│   └── scenes.js           ← Animated canvas backgrounds
-└── assets/
-    ├── favicon.ico
-    ├── favicon-32.png
-    ├── favicon-180.png
-    ├── Usha_Khan_Teaching_CV.pdf   ← Downloaded in Instructor mode
-    ├── Usha_Khan_Dev_CV.docx       ← Downloaded in Developer mode
-    └── images/
+    ├── Usha_Khan_CV.pdf            ← The CV downloaded from the site
+    ├── favicon.ico / favicon-32.png / favicon-180.png
+    └── images/                     ← Photos used in About, Gallery and Education
 ```
