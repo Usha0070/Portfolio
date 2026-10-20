@@ -2,7 +2,7 @@
 
 **Full-Stack Developer · Chemistry Instructor · BUET CSE**
 
-🌐 **Live:** https://portfolio-psi-eight-9g1elpxvis.vercel.app
+🌐 **Live:** https://mdushakhan.vercel.app
 📧 mdushakhan007@gmail.com
 🐙 **GitHub:** https://github.com/Usha0070/Portfolio
 
@@ -27,7 +27,10 @@ git push
 ```
 
 **After editing any CSS or JS file**, bump the `?v=` number on its `<link>`/`<script>` tag at the
-bottom/top of `index.html` (e.g. `?v=2026.10.20` → `?v=2026.11.02`) so returning visitors don't get a cached old copy.
+bottom/top of `index.html` (e.g. `?v=2026.10.20-2` → `?v=2026.11.02`) so returning visitors don't get a cached old copy.
+
+**Replacing the CV or an image?** Everything in `assets/` is cached by browsers for a year (`vercel.json`),
+so save the new file under a **new name** (e.g. `Usha_Khan_CV_2026-11.pdf`) and update the links in `index.html`.
 
 **Vercel dashboard:** https://vercel.com/dashboard
 
@@ -42,8 +45,15 @@ One single UI (the old Instructor/Developer toggle was removed).
 | **Palette** | "Flame Test" — split-complementary colours from real flame-test emissions: Cu²⁺ blue-green `#14C8B4`, Sr²⁺ crimson `#FF4D6D`, Na⁺ amber `#FFB627` (+ K⁺ lilac, Ba²⁺ green for skill groups) on deep ink `#0B0F14`. Defined in OKLCH in `css/theme.css`; gradients interpolate in OKLCH. All text passes WCAG AA. |
 | **Fonts** | Bricolage Grotesque (display), Inter (body), JetBrains Mono (labels) |
 | **Motion** | GSAP 3.12.5 + ScrollTrigger and Lenis 1.1.13 smooth scroll, loaded from CDN (version-pinned) |
-| **Hero** | Canvas particle molecule that repels from the cursor and morphs into `</>` on scroll (`js/scenes.js`) |
-| **Signature sections** | Preloader with the "Uk" element tile · scroll-drawn experience timeline with filters · pinned horizontal project showcase (swipe on mobile) · Periodic Table of Skills · scroll-lit story quote |
+| **Hero** | 3D caffeine molecule (C₈H₁₀N₄O₂) as a particle cloud — drag to spin, tap for a shockwave — that morphs into `</>` on scroll (`js/scenes.js`) |
+| **Themes** | Dark (default) and light, toggled from the top bar and remembered. Light colours are the same flame hues darkened to pass WCAG AA. Every surface colour is a token at the top of `css/theme.css`. |
+| **Language** | English ⇄ বাংলা toggle in the top bar, remembered. English lives in the HTML; elements with `data-t="key"` swap to the Bangla in `js/i18n.js`. **When you change English text, update its Bangla line in `js/i18n.js` too.** |
+| **GitHub (live)** | Stats, contribution heatmap, language mix and recent repos, fetched in the visitor's browser from the GitHub API on every visit (`js/github.js`) — no token, cached 15 min. |
+| **Analytics** | Vercel Web Analytics (cookie-free) — switch it on once in Vercel → project → **Analytics** → Enable. The script tag is already in `index.html`. |
+| **Background** | Whole-page canvas: drifting molecules (react to the cursor, parallax with scroll) over slow flame-aurora waves (`js/scenes.js`) |
+| **Sound** | Generative ambient music + soft click/scroll/open sounds, made live with Web Audio — no audio files (`js/sound.js`). Visitors choose "Enter with sound" or "Enter silently" after the preloader; the nav speaker button toggles it and the choice is remembered. |
+| **Focus view** | Any About / Experience / Project / Education / Story card opens full-screen (✕, Esc or click outside to close). Extra detail for that view lives in each card's hidden `.more` block in `index.html`. |
+| **Signature sections** | Preloader with the "Uk" element tile · scroll-drawn experience timeline with highlight filters · pinned horizontal project showcase with featured Allin1Exam (swipe on mobile) · Periodic Table of Skills · admission results · scroll-lit story quote |
 | **Accessibility** | Everything is readable without JS; `prefers-reduced-motion` gets a calm, static version |
 
 ---
@@ -56,15 +66,21 @@ One single UI (the old Instructor/Developer toggle was removed).
 
 ---
 
-## Google Search Indexing ✅ Submitted
+## Google Search
 
-- ✅ Google Search Console verified (`google710df23056d5f7f3.html`)
-- ✅ Sitemap submitted (`sitemap.xml`)
-- ✅ Schema.org structured data, meta keywords and Open Graph tags in `index.html`
+Address: **https://mdushakhan.vercel.app** (old `portfolio-psi-eight-…vercel.app` redirects here).
 
-**Still to do — add the site URL to your profiles (backlinks speed up ranking):**
-LinkedIn (Contact info → Website) · GitHub (profile Website field) · Instagram bio ·
-YouTube Chemputer Studio (Customise Channel → Links) · Facebook Teaching Page (About → Website) · X profile.
+In the code (done): canonical URL, Open Graph, sitemap and `robots.txt` point to the new address;
+Schema.org `Person` data lists every name form (Md. Usha Khan, Usha Khan, Usha, মো. ইউশা খান, ইউশা খান…)
+and the social profiles; the Bangla name is also visible in the footer; social links carry `rel="me"`.
+
+Search Console (do once, in your Google account):
+1. Vercel → Domains → set the old address's redirect to **308 Permanent**.
+2. Search Console → **Add property** → URL prefix → `https://mdushakhan.vercel.app/` → verify with the HTML file
+   (`google710df23056d5f7f3.html` is already deployed; if Google issues a different file, add it to the project root).
+3. **Sitemaps** → submit `sitemap.xml`. **URL Inspection** → the home page → **Request indexing**.
+4. In the *old* property → Settings → **Change of address** → pick the new property.
+5. Put `https://mdushakhan.vercel.app` in the Website field of LinkedIn, GitHub, Facebook, YouTube, Instagram and X.
 
 ---
 
@@ -80,10 +96,13 @@ portfolio/
 │   ├── theme.css                   ← Palette tokens, base, nav, menu, cursor, preloader, overlays
 │   └── sections.css                ← Hero, marquee, bento, timeline, projects, periodic table, gallery…
 ├── js/
-│   ├── main.js                     ← Smooth scroll, scroll animations, cursor, filters, modals, form
-│   └── scenes.js                   ← Hero particle molecule → code morph
+│   ├── main.js                     ← Smooth scroll, scroll animations, cursor, filters, focus view, modals, form
+│   ├── scenes.js                   ← 3D caffeine hero (spin, morph to </>) + page background (molecules + aurora)
+│   ├── i18n.js                     ← English ⇄ বাংলা dictionary and switcher
+│   ├── github.js                   ← Live GitHub stats, heatmap, languages, repos
+│   └── sound.js                    ← Generative ambient music + UI sound effects
 └── assets/
     ├── Usha_Khan_CV.pdf            ← The CV downloaded from the site
-    ├── favicon.ico / favicon-32.png / favicon-180.png
+    ├── favicon-uk.ico / icon-32/48/180/192/512.png  ← "Uk" element-tile icons
     └── images/                     ← Photos used in About, Gallery and Education
 ```
