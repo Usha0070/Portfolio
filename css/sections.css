@@ -211,6 +211,7 @@
 .el[data-g="desk"]{--c:var(--k)}
 .el[data-g="tool"]{--c:var(--ba)}
 .el[data-g="teach"]{--c:var(--na)}
+.el[data-g="hw"]{--c:var(--cs)}
 .el-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .75s var(--ease),opacity .45s,filter .45s}
 .el.is-dim .el-inner{opacity:.16;filter:grayscale(1)}
 .el-face{position:absolute;inset:0;display:flex;flex-direction:column;padding:.6rem .7rem;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
@@ -432,3 +433,19 @@ html:not(.has-cursor) .hero.grabbing{cursor:grabbing}
 .gh-msg a{color:var(--cu)}
 @media(max-width:900px){.gh-stats{grid-template-columns:1fr 1fr}.gh-repos{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.gh-repos{grid-template-columns:1fr}}
+
+
+/* ════ PROJECTS — live products ════ */
+.p-status.is-live{border-style:solid;border-color:rgba(152,227,107,.55);color:var(--ba)}
+.p-status.is-live .p-status-dot{background:var(--ba)}
+.p-link-live{background:var(--grad);color:var(--on-grad);border-color:transparent}
+.p-link-live:hover{background:var(--grad);color:var(--on-grad);border-color:transparent;box-shadow:0 10px 28px -12px rgba(var(--sr-rgb),.8)}
+/* preview images from the live sites: keep their left-aligned logo + headline in frame */
+.p-og img{object-fit:cover;object-position:left center}
+.fx-clone .p-media.p-og{aspect-ratio:1200/630}
+.fx-clone .p-og img{object-fit:contain;object-position:center}
+/* Allin1Exam mock: the weak-topic verdict the product gives after every test */
+.mock-weak{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .55rem;margin-top:.65rem;padding-top:.55rem;border-top:1px dashed var(--line-2);font:500 .64rem var(--f-mono)}
+.mock-weak span{color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.mock-weak b{color:var(--sr)}
+.mock-weak em{margin-left:auto;font-style:normal;color:var(--cu)}
