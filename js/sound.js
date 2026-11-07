@@ -1,12 +1,15 @@
 /* ═══ SOUND — generative ambient music + soft UI sound effects ═══
    Pure Web Audio (no audio files): a slow consonant pad with occasional bells,
    a soft "drop" on click, a swell on open/close, an airy breath that follows scroll speed.
-   Nothing plays until the visitor opts in (intro choice or the nav toggle). */
+   On by default: browsers only allow audio after a user gesture, so it starts on the
+   visitor's first click, tap or key press. The nav toggle mutes it, and that choice is remembered. */
 window.Sound=(()=>{
-  const KEY='uk-sound';
+  const KEY='uk-snd'; // new key: choices made on the old "Enter silently" intro no longer apply
   const AC=window.AudioContext||window.webkitAudioContext;
   let ctx=null,master,music,sfx,windGain,windFilter,on=false,timer=0,nextT=0,step=0,windT=0;
+  let want=false,onStart=null; // want = on by default, waiting for the first gesture
   const listeners=[];
+  const GESTURES=['pointerdown','pointerup','touchend','keydown','click'];
   const mtof=m=>440*Math.pow(2,(m-69)/12);
   // Cmaj7 → Am(add9) → Fmaj7 → G6 — all consonant, nothing resolves too hard
   const CHORDS=[[48,55,59,64],[45,52,59,60],[41,48,52,57],[43,50,55,59]];
@@ -62,24 +65,50 @@ window.Sound=(()=>{
     }
   }
 
-  function set(v,persist=true){
-    if(!AC)return;
-    if(v&&!ctx)init();
-    if(!ctx)return;
-    on=!!v;
+  function engage(){
+    if(!ctx)init();
+    on=true;
     const t=ctx.currentTime;
     master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);
-    if(on){
-      ctx.resume();
-      master.gain.linearRampToValueAtTime(.8,t+2.5);
-      if(!timer){nextT=Math.max(nextT,t+.1);schedule();timer=setInterval(schedule,1000);}
-    }else{
-      master.gain.linearRampToValueAtTime(0,t+.6);
-      clearInterval(timer);timer=0;
-      setTimeout(()=>{if(!on&&ctx.state==='running')ctx.suspend();},900);
-    }
+    ctx.resume();
+    master.gain.linearRampToValueAtTime(.8,t+2.5);
+    if(!timer){nextT=Math.max(nextT,t+.1);schedule();timer=setInterval(schedule,1000);}
+  }
+  function disengage(){
+    on=false;
+    if(!ctx)return;
+    const t=ctx.currentTime;
+    master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);
+    master.gain.linearRampToValueAtTime(0,t+.6);
+    clearInterval(timer);timer=0;
+    setTimeout(()=>{if(!on&&ctx.state==='running')ctx.suspend();},900);
+  }
+  const notify=()=>listeners.forEach(f=>f(on||want));
+  function set(v,persist=true){
+    if(!AC)return;
+    want=false;detach();
+    if(v)engage();else disengage();
     if(persist)try{localStorage.setItem(KEY,on?'on':'off');}catch(e){}
-    listeners.forEach(f=>f(on));
+    notify();
+  }
+
+  /* default-on: the first real gesture anywhere starts the music (the mute button handles itself) */
+  function gesture(e){
+    if(!want){detach();return;}
+    if(ctx&&ctx.state==='running'){want=false;detach();return;}
+    const el=e.target&&e.target.closest?e.target:null;
+    if(el&&el.closest('#snd'))return;
+    if(e.type==='keydown'&&(e.key==='Escape'||e.ctrlKey||e.metaKey||e.altKey))return;
+    const first=!on;
+    engage();
+    if(first&&onStart)onStart();
+  }
+  function attach(){GESTURES.forEach(t=>document.addEventListener(t,gesture,{capture:true,passive:true}));}
+  function detach(){GESTURES.forEach(t=>document.removeEventListener(t,gesture,{capture:true}));}
+  function auto(cb){
+    if(!AC||pref()==='off')return false;
+    want=true;onStart=cb||null;attach();notify();
+    return true;
   }
 
   function sweep(from,to,dur,vol,type){
@@ -102,6 +131,7 @@ window.Sound=(()=>{
   }
 
   document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(on)ctx.resume();});
-  const pref=()=>{try{return localStorage.getItem(KEY);}catch(e){return null;}};
-  return {supported:!!AC,get on(){return on;},set,toggle:()=>set(!on),click,open,close,chime,scroll,pref,onChange:f=>listeners.push(f)};
+  function pref(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
+  try{localStorage.removeItem('uk-sound');}catch(e){}
+  return {supported:!!AC,get on(){return on||want;},set,auto,toggle:()=>set(!(on||want)),click,open,close,chime,scroll,pref,onChange:f=>listeners.push(f)};
 })();

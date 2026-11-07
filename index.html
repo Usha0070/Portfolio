@@ -95,8 +95,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/theme.css?v=2026.11.07">
-<link rel="stylesheet" href="css/sections.css?v=2026.11.07">
+<link rel="stylesheet" href="css/theme.css?v=2026.11.08">
+<link rel="stylesheet" href="css/sections.css?v=2026.11.08">
 </head>
 <body>
 <a href="#main" class="skip" data-t="skip">Skip to content</a>
@@ -122,8 +122,8 @@
   <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
 </svg>
 
-<!-- ── PRELOADER + sound choice ── -->
-<div id="loader" role="dialog" aria-modal="true" aria-label="Welcome">
+<!-- ── PRELOADER (enters on its own; sound is on by default) ── -->
+<div id="loader" aria-hidden="true">
   <div class="ld-inner">
     <div class="el-tile ld-tile" aria-hidden="true">
       <span class="el-n">007</span>
@@ -133,11 +133,6 @@
     </div>
     <div class="ld-meta" aria-hidden="true"><span data-t="ld.syn">Synthesizing</span><span id="ld-count">0</span></div>
     <div class="ld-bar" aria-hidden="true"><i id="ld-bar"></i></div>
-    <div class="ld-enter" id="ld-enter">
-      <button type="button" class="btn btn-primary" data-enter="sound"><span class="snd-bars on" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-t="ld.sound">Enter with sound</span></button>
-      <button type="button" class="btn btn-ghost" data-enter="silent" data-t="ld.silent">Enter silently</button>
-      <p class="ld-note" data-t="ld.note">Soft ambient music &amp; gentle sound effects · change anytime from the top bar</p>
-    </div>
   </div>
 </div>
 
@@ -475,7 +470,15 @@
         </article>
 
         <article class="p-card spot" data-expand>
-          <div class="p-media p-og"><img src="assets/images/proj_allin1book.jpg" alt="" loading="lazy"></div>
+          <div class="p-media p-art art-book" aria-hidden="true">
+            <div class="mock mock-book">
+              <div class="mock-top"><span data-t="bk.top">My library</span><span class="bk-cart"><svg width="11" height="11" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01"/></svg>3</span></div>
+              <div class="bk-shelf"><span class="bk b1"><b>HSC</b><i></i><i></i></span><span class="bk b2"><b>SSC</b><i></i><i></i></span><span class="bk b3"><b>BUET</b><i></i><i></i></span><span class="bk b4"><b>MED</b><i></i><i></i></span></div>
+              <div class="bk-read"><span data-t="bk.read">Reading · Chemistry 1st Paper</span><em>62%</em></div>
+              <div class="mock-bar bk-bar"><i></i></div>
+              <div class="mock-weak bk-paid"><span data-t="bk.pay">bKash · verified</span><b data-t="bk.unl">eBook unlocked ✓</b></div>
+            </div>
+          </div>
           <div class="p-body">
             <div class="p-top"><span class="p-num">02</span><span class="p-status is-live"><span class="p-status-dot"></span><span data-t="proj.live">Live</span></span></div>
             <h3 class="p-title">Allin1Book</h3>
@@ -495,7 +498,13 @@
         </article>
 
         <article class="p-card spot" data-expand>
-          <div class="p-media p-og"><img src="assets/images/proj_chemputer.jpg" alt="" loading="lazy"></div>
+          <div class="p-media p-art art-chem" aria-hidden="true">
+            <div class="mock mock-chem">
+              <div class="mock-top"><span data-t="ch.top">Ch 3 · Structure of matter</span><span class="mock-timer">SIM</span></div>
+              <div class="ch-row"><svg class="atom" viewBox="0 0 120 120"><circle class="orb" cx="60" cy="60" r="22"/><circle class="orb" cx="60" cy="60" r="37"/><circle class="orb" cx="60" cy="60" r="52"/><g class="sh sh1"><circle cx="60.0" cy="82.0" r="3.2"/><circle cx="60.0" cy="38.0" r="3.2"/></g><g class="sh sh2"><circle cx="94.2" cy="74.2" r="3.2"/><circle cx="74.2" cy="94.2" r="3.2"/><circle cx="45.8" cy="94.2" r="3.2"/><circle cx="25.8" cy="74.2" r="3.2"/><circle cx="25.8" cy="45.8" r="3.2"/><circle cx="45.8" cy="25.8" r="3.2"/><circle cx="74.2" cy="25.8" r="3.2"/><circle cx="94.2" cy="45.8" r="3.2"/></g><g class="sh sh3"><circle cx="105.0" cy="34.0" r="4"/></g><circle class="nuc" cx="60" cy="60" r="11"/><text class="nuc-t" x="60" y="62.6">11+</text></svg><div class="ch-info"><b class="ch-sym">Na</b><span class="ch-name" data-t="ch.na">Sodium · Z = 11</span><span class="ch-cfg">1s² 2s² 2p⁶ 3s¹</span><span class="ch-shells">K2 · L8 · M1</span></div></div>
+              <div class="mock-weak"><span data-t="ch.k">34 simulations</span><b data-t="ch.v">12 chapters · board MCQs</b></div>
+            </div>
+          </div>
           <div class="p-body">
             <div class="p-top"><span class="p-num">03</span><span class="p-status is-live"><span class="p-status-dot"></span><span data-t="proj.live">Live</span></span></div>
             <h3 class="p-title">Chemputer Studio</h3>
@@ -515,7 +524,17 @@
         </article>
 
         <article class="p-card spot" data-expand>
-          <a class="p-media" href="https://www.youtube.com/watch?v=d3p7Y_3P3T4" target="_blank" rel="noopener" data-video="d3p7Y_3P3T4" data-cursor="Play" aria-label="Play the Air Defense System demo video"><img src="https://i.ytimg.com/vi/d3p7Y_3P3T4/hqdefault.jpg" alt="" loading="lazy"><span class="p-play" aria-hidden="true"><svg width="18" height="18"><use href="#i-play"/></svg></span></a>
+          <a class="p-media p-art art-radar" href="https://www.youtube.com/watch?v=d3p7Y_3P3T4" target="_blank" rel="noopener" data-video="d3p7Y_3P3T4" data-cursor="Play" aria-label="Play the Air Defense System demo video">
+            <div class="rd" aria-hidden="true">
+              <div class="rd-scope"><i class="rd-sweep"></i><i class="rd-blip"></i></div>
+              <div class="rd-hud">
+                <span class="rd-row"><span class="rd-k" data-t="rd.range">ToF range</span><b class="rd-v">38 cm</b></span>
+                <span class="rd-row rd-alarm"><span class="rd-k" data-t="rd.alarm">Alarm</span><b class="rd-v" data-t="rd.on">Intruder</b></span>
+                <span class="rd-row"><span class="rd-k" data-t="rd.turret">Turret</span><b class="rd-v rd-lock" data-t="rd.lock">Locked</b></span>
+                <span class="rd-row"><span class="rd-k" data-t="rd.cam">Camera</span><b class="rd-v rd-live"><i></i><span data-t="rd.live">Live</span></b></span>
+              </div>
+            </div>
+            <span class="p-play" aria-hidden="true"><svg width="18" height="18"><use href="#i-play"/></svg></span></a>
           <div class="p-body">
             <div class="p-top"><span class="p-num">04</span><span class="p-kind" data-t="ad.kind">Microcontroller · Hardware Prototype</span></div>
             <h3 class="p-title" data-t="ad.title">Air Defense System Prototype</h3>
@@ -535,7 +554,16 @@
         </article>
 
         <article class="p-card spot" data-expand>
-          <a class="p-media" href="https://youtu.be/g8KMoTC5_yY" target="_blank" rel="noopener" data-video="g8KMoTC5_yY" data-cursor="Play" aria-label="Play the CampusX demo video"><img src="https://i.ytimg.com/vi/g8KMoTC5_yY/hqdefault.jpg" alt="" loading="lazy"><span class="p-play" aria-hidden="true"><svg width="18" height="18"><use href="#i-play"/></svg></span></a>
+          <a class="p-media p-art art-feed" href="https://youtu.be/g8KMoTC5_yY" target="_blank" rel="noopener" data-video="g8KMoTC5_yY" data-cursor="Play" aria-label="Play the CampusX demo video">
+            <div class="mock mock-feed" aria-hidden="true">
+              <div class="mock-top"><span class="fd-brand">CampusX</span><span class="fd-tabs"><i class="on" data-t="fd.feed">Feed</i><i data-t="fd.mkt">Market</i><i data-t="fd.tui">Tuition</i></span></div>
+              <div class="fd-head"><span class="fd-av">TA</span><span class="fd-who"><b>Tahsin A.</b><span data-t="fd.meta">CSE '22 · 2m</span></span></div>
+              <p class="fd-txt" data-t="fd.txt">Anyone selling a used fx-991EX? Need it before the term final.</p>
+              <div class="fd-acts"><span class="fd-like"><svg width="12" height="12" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54z"/></svg>24</span><span data-t="fd.cmt">6 comments</span><span class="fd-dm" data-t="fd.dm">Message</span></div>
+              <span class="fd-notif">3</span>
+              <span class="fd-bubble"><i></i><i></i><i></i></span>
+            </div>
+            <span class="p-play" aria-hidden="true"><svg width="18" height="18"><use href="#i-play"/></svg></span></a>
           <div class="p-body">
             <div class="p-top"><span class="p-num">05</span><span class="p-kind" data-t="cx.kind">University Social Platform</span></div>
             <h3 class="p-title">CampusX</h3>
@@ -588,7 +616,12 @@
         </article>
 
         <article class="p-card spot" data-expand>
-          <a class="p-media" href="https://youtu.be/B1JGbQ2kJfk" target="_blank" rel="noopener" data-video="B1JGbQ2kJfk" data-cursor="Play" aria-label="Play the Sudoku King demo video"><img src="https://i.ytimg.com/vi/B1JGbQ2kJfk/hqdefault.jpg" alt="" loading="lazy"><span class="p-play" aria-hidden="true"><svg width="18" height="18"><use href="#i-play"/></svg></span></a>
+          <a class="p-media p-art art-sdk" href="https://youtu.be/B1JGbQ2kJfk" target="_blank" rel="noopener" data-video="B1JGbQ2kJfk" data-cursor="Play" aria-label="Play the Sudoku King demo video">
+            <div class="sdk" aria-hidden="true">
+              <div class="sdk-hud"><span class="sdk-lvl" data-t="sdk.lvl">Medium</span><span><span data-t="sdk.score">Score</span> <b>120</b></span><span>04:12</span><span class="sdk-x">✕ 1/3</span></div>
+              <div class="sdk-grid"><i>7</i><i class="g">2</i><i>6</i><i class="g">5</i><i></i><i class="g">8</i><i class="g pe">4</i><i class="g">3</i><i class="g">9</i><i></i><i class="g">4</i><i></i><i></i><i class="g">7</i><i></i><i class="g pe">5</i><i class="g">1</i><i class="g">8</i><i>1</i><i></i><i class="g">8</i><i></i><i></i><i class="g">9</i><i class="pe"></i><i></i><i class="g">6</i><i></i><i></i><i></i><i>7</i><i class="g">8</i><i></i><i class="g pe">1</i><i class="g pe">9</i><i class="pe"></i><i class="g pe">8</i><i class="pe"></i><i class="g pe">2</i><i class="pe"></i><i class="pe"></i><i class="pe"></i><i class="sel"><b>3</b></i><i class="g pe">6</i><i class="pe"></i><i>9</i><i>1</i><i>5</i><i>3</i><i></i><i>4</i><i class="pe">7</i><i class="g pe">8</i><i class="pe">2</i><i>4</i><i class="x">1</i><i>1</i><i class="g">6</i><i class="g">2</i><i></i><i class="g pe">8</i><i></i><i class="g">7</i><i class="g">5</i><i class="g">8</i><i>7</i><i class="g">9</i><i class="g">4</i><i class="g">1</i><i class="pe"></i><i class="g">2</i><i></i><i></i><i>6</i><i></i><i></i><i class="g">5</i><i class="g">7</i><i class="g pe">9</i><i></i><i></i></div>
+            </div>
+            <span class="p-play" aria-hidden="true"><svg width="18" height="18"><use href="#i-play"/></svg></span></a>
           <div class="p-body">
             <div class="p-top"><span class="p-num">07</span><span class="p-kind" data-t="sk.kind">Graphical Sudoku Game</span></div>
             <h3 class="p-title">Sudoku King</h3>
@@ -877,10 +910,10 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script defer src="js/sound.js?v=2026.11.07"></script>
-<script defer src="js/i18n.js?v=2026.11.07"></script>
-<script defer src="js/github.js?v=2026.11.07"></script>
-<script defer src="js/scenes.js?v=2026.11.07"></script>
-<script defer src="js/main.js?v=2026.11.07"></script>
+<script defer src="js/sound.js?v=2026.11.08"></script>
+<script defer src="js/i18n.js?v=2026.11.08"></script>
+<script defer src="js/github.js?v=2026.11.08"></script>
+<script defer src="js/scenes.js?v=2026.11.08"></script>
+<script defer src="js/main.js?v=2026.11.08"></script>
 </body>
 </html>

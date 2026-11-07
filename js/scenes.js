@@ -280,6 +280,7 @@ const isLight=()=>document.documentElement.dataset.theme==='light';
   }
 
   function draw(t,step){
+    if(!W||!H||!ab.width||!ab.height)return; // hidden / zero-size window: nothing to draw
     const sy=window.scrollY,span=H*1.4,light=isLight(),pal=light?RGB.light:RGB.dark;
     ctx.clearRect(0,0,W,H);
     aurora(t,light);

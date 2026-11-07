@@ -8,8 +8,7 @@ const KEY='uk-lang';
 /* Bangla for the page (values may contain HTML) */
 const BN={
 'skip':'মূল অংশে যান',
-'ld.syn':'সংশ্লেষণ চলছে','ld.sound':'শব্দসহ প্রবেশ করুন','ld.silent':'নিঃশব্দে প্রবেশ করুন',
-'ld.note':'মৃদু অ্যাম্বিয়েন্ট মিউজিক ও কোমল সাউন্ড ইফেক্ট · ওপরের বার থেকে যেকোনো সময় বদলানো যাবে',
+'ld.syn':'সংশ্লেষণ চলছে',
 'nav.about':'পরিচিতি','nav.exp':'অভিজ্ঞতা','nav.proj':'প্রজেক্ট','nav.skills':'দক্ষতা','nav.gallery':'গ্যালারি',
 'nav.story':'গল্প','nav.contact':'যোগাযোগ','nav.edu':'শিক্ষা','cv':'সিভি ডাউনলোড',
 
@@ -142,6 +141,12 @@ const BN={
 'mock.wk':'দুর্বল টপিক',
 'mock.wv':'শিখা পরীক্ষা · ৪১%',
 'mock.wc':'আজ ১২টি অনুশীলন করো →',
+'bk.top':'আমার লাইব্রেরি','bk.read':'পড়ছি · রসায়ন ১ম পত্র','bk.pay':'বিকাশ · যাচাই হয়েছে','bk.unl':'eBook আনলক ✓',
+'ch.top':'অধ্যায় ৩ · পদার্থের গঠন','ch.na':'সোডিয়াম · Z = ১১','ch.k':'৩৪টি সিমুলেশন','ch.v':'১২টি অধ্যায় · বোর্ড এমসিকিউ',
+'rd.range':'ToF দূরত্ব','rd.alarm':'অ্যালার্ম','rd.on':'অনুপ্রবেশ','rd.turret':'টারেট','rd.lock':'লক হয়েছে','rd.cam':'ক্যামেরা','rd.live':'লাইভ',
+'fd.feed':'ফিড','fd.mkt':'মার্কেট','fd.tui':'টিউশন','fd.meta':"সিএসই '২২ · ২ মি.",
+'fd.txt':'কারও কাছে পুরনো fx-991EX আছে? টার্ম ফাইনালের আগে লাগবে।','fd.cmt':'৬টি মন্তব্য','fd.dm':'মেসেজ',
+'sdk.lvl':'মাঝারি','sdk.score':'স্কোর',
 'ab.kind':'eBook, বই ও স্টেশনারির স্টোর',
 'ab.desc':'বাংলাদেশের শিক্ষার্থীদের জন্য eBook, ছাপা বই ও স্টেশনারি এক কার্টে — Allin1Exam-এর একই অ্যাকাউন্টে। পেমেন্ট যাচাই হওয়ামাত্র eBook লাইব্রেরিতে খুলে যায়; ছাপা বই ও স্টেশনারি পৌঁছে যায় বাসায়।',
 'ab.stack':'<li>ই-কমার্স</li><li>ডিজিটাল লাইব্রেরি</li><li>একই অ্যাকাউন্ট</li><li>বাংলা · English</li>',
@@ -177,7 +182,7 @@ const BN={
 const UI={
   en:{title:'Md. Usha Khan · Developer & Chemistry Instructor',
     roles:['Full-Stack Developer','Product Builder','Chemistry Instructor','BUET CSE Undergraduate','Co-founder @ Factorite'],
-    copied:'Email copied ✓',sndOn:'Sound on — soft ambient',sndOff:'Sound off',langNow:'English',langAria:'বাংলায় দেখুন',langTo:'বাং',
+    copied:'Email copied ✓',sndOn:'Sound on — soft ambient',sndOff:'Sound off',sndAuto:'Sound on · mute it from the top bar',langNow:'English',langAria:'বাংলায় দেখুন',langTo:'বাং',
     need:'Please fill in your name, email and message.',sending:'Sending…',sent:'Sent ✓',send:'Send message',
     ok:"Your message is on its way to Usha's inbox!",err:'Something went wrong. Email directly: mdushakhan007@gmail.com',
     ghTip:'{n} contributions · {d}',ghErr:'GitHub is taking a break right now — see everything directly on the profile.',
@@ -186,7 +191,7 @@ const UI={
     cur:{}},
   bn:{title:'মো. ইউশা খান · ডেভেলপার ও রসায়ন শিক্ষক',
     roles:['ফুল-স্ট্যাক ডেভেলপার','প্রোডাক্ট বিল্ডার','রসায়ন শিক্ষক','বুয়েট সিএসই শিক্ষার্থী','Factorite-এর সহ-প্রতিষ্ঠাতা'],
-    copied:'ইমেইল কপি হয়েছে ✓',sndOn:'সাউন্ড চালু — মৃদু সুর',sndOff:'সাউন্ড বন্ধ',langNow:'বাংলা',langAria:'View in English',langTo:'EN',
+    copied:'ইমেইল কপি হয়েছে ✓',sndOn:'সাউন্ড চালু — মৃদু সুর',sndOff:'সাউন্ড বন্ধ',sndAuto:'সাউন্ড চালু · ওপরের বার থেকে বন্ধ করা যাবে',langNow:'বাংলা',langAria:'View in English',langTo:'EN',
     need:'অনুগ্রহ করে নাম, ইমেইল ও বার্তা লিখুন।',sending:'পাঠানো হচ্ছে…',sent:'পাঠানো হয়েছে ✓',send:'বার্তা পাঠান',
     ok:'আপনার বার্তা ইউশার ইনবক্সে পৌঁছে যাচ্ছে!',err:'কিছু একটা সমস্যা হয়েছে। সরাসরি ইমেইল করুন: mdushakhan007@gmail.com',
     ghTip:'{d}: {n}টি কন্ট্রিবিউশন',ghErr:'এই মুহূর্তে GitHub থেকে তথ্য আনা যাচ্ছে না — সরাসরি প্রোফাইলে দেখুন।',

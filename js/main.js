@@ -347,13 +347,15 @@ function syncSnd(on){
   snd.setAttribute('aria-label',on?'Turn sound off':'Turn sound on');
   snd.querySelector('.snd-bars').classList.toggle('on',on);
 }
-if(!S.supported){snd.hidden=true;const b=$('[data-enter="sound"]');if(b)b.hidden=true;}
+if(!S.supported)snd.hidden=true;
 else{
   S.onChange(syncSnd);
   snd.addEventListener('click',()=>{S.toggle();say(L.t(S.on?'sndOn':'sndOff'));});
+  // sound is on by default; it starts with the first click/tap/key and says how to mute it
+  S.auto(()=>say(L.t('sndAuto')));
 }
 document.addEventListener('click',e=>{
-  if(e.target.closest('#snd,[data-enter]'))return;
+  if(e.target.closest('#snd'))return;
   if(e.target.closest('a,button,[data-expand],.el,.g-item'))S.click();
 },true);
 
@@ -490,37 +492,29 @@ function heroIntro(delay){
   G.from('#nav > *',{y:-40,opacity:0,duration:.9,ease:'power3.out',stagger:.06,delay:delay+.2});
 }
 
-/* ═══ PRELOADER → sound choice → intro ═══ */
+/* ═══ PRELOADER → intro (enters on its own) ═══ */
 const loader=$('#loader');
 const jumpToHash=()=>{const t=location.hash&&$(location.hash);if(t)scrollToEl(t);};
 if(!loader||!motion){loader&&loader.remove();initMotion();}
 else{
-  loader.style.animation='none'; // JS is running: no CSS safety-hide, we wait for the visitor's choice
+  loader.style.animation='none'; // JS is running: GSAP removes the loader, not the CSS safety-hide
   window.scrollTo(0,0);
   if(lenis){lenis.scrollTo(0,{immediate:true,force:true});}
   lockScroll(true);
-  const count=$('#ld-count'),bar=$('#ld-bar'),enter=$('#ld-enter'),o={v:0};
+  const count=$('#ld-count'),bar=$('#ld-bar'),o={v:0};
   const fontsReady=document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve();
   let leaving=false;
-  const leave=withSound=>{
+  const leave=()=>{
     if(leaving)return;leaving=true;
-    S.set(withSound);
     heroIntro(.7);
     G.timeline({onComplete:()=>{loader.remove();lockScroll(false);ST.refresh();jumpToHash();}})
       .to('.ld-inner',{scale:1.08,opacity:0,duration:.45,ease:'power2.in'})
       .to(loader,{clipPath:'inset(0 0 100% 0)',duration:1,ease:'expo.inOut'},'-=.1');
   };
-  $$('[data-enter]').forEach(b=>b.addEventListener('click',()=>leave(b.dataset.enter==='sound')));
   G.timeline()
     .from('.ld-tile',{scale:.6,rotate:-12,opacity:0,duration:.8,ease:'back.out(1.7)'})
-    .to(o,{v:100,duration:1.5,ease:'power2.inOut',onUpdate:()=>{count.textContent=Math.round(o.v);bar.style.transform=`scaleX(${o.v/100})`;}},'-=.4')
+    .to(o,{v:100,duration:1.2,ease:'power2.inOut',onUpdate:()=>{count.textContent=Math.round(o.v);bar.style.transform=`scaleX(${o.v/100})`;}},'-=.4')
     .then(()=>fontsReady)
-    .then(()=>{
-      initMotion();
-      enter.classList.add('is-on');
-      G.fromTo(enter.children,{y:18,opacity:0},{y:0,opacity:1,stagger:.08,duration:.6,ease:'power3.out'});
-      const preferred=S.pref()==='off'||!S.supported?$('[data-enter="silent"]'):$('[data-enter="sound"]');
-      preferred.focus({preventScroll:true});
-    });
+    .then(()=>{initMotion();leave();});
 }
 })();
