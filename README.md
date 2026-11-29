@@ -42,7 +42,7 @@ One single UI (the old Instructor/Developer toggle was removed).
 
 | | |
 |---|---|
-| **Palette** | "Flame Test" — split-complementary colours from real flame-test emissions: Cu²⁺ blue-green `#14C8B4`, Sr²⁺ crimson `#FF4D6D`, Na⁺ amber `#FFB627` (+ K⁺ lilac, Ba²⁺ green for skill groups) on deep ink `#0B0F14`. Defined in OKLCH in `css/theme.css`; gradients interpolate in OKLCH. All text passes WCAG AA. |
+| **Palette** | "Flame Test" — split-complementary colours from real flame-test emissions: Cu²⁺ blue-green `#14C8B4`, Sr²⁺ crimson `#FF4D6D`, Na⁺ amber `#FFB627` (+ K⁺ lilac, Ba²⁺ green, Cs⁺ blue and Ca²⁺ orange `#FF8A3D` for skill groups) on deep ink `#0B0F14`. Defined in OKLCH in `css/theme.css`; gradients interpolate in OKLCH. All text passes WCAG AA. |
 | **Fonts** | Bricolage Grotesque (display), Inter (body), JetBrains Mono (labels) |
 | **Motion** | GSAP 3.12.5 + ScrollTrigger and Lenis 1.1.13 smooth scroll, loaded from CDN (version-pinned) |
 | **Hero** | 3D caffeine molecule (C₈H₁₀N₄O₂) as a particle cloud — drag to spin, tap for a shockwave — that morphs into `</>` on scroll (`js/scenes.js`) |
@@ -52,7 +52,7 @@ One single UI (the old Instructor/Developer toggle was removed).
 | **Analytics** | Vercel Web Analytics (cookie-free) — switch it on once in Vercel → project → **Analytics** → Enable. The script tag is already in `index.html`. |
 | **Background** | Whole-page canvas: drifting molecules (react to the cursor, parallax with scroll) over slow flame-aurora waves (`js/scenes.js`) |
 | **Sound** | Generative ambient music + soft click/scroll/open sounds, made live with Web Audio — no audio files (`js/sound.js`). On by default: browsers only allow audio after a user gesture, so it starts with the visitor's first click, tap or key press (a toast says how to mute). The nav sound button mutes it and the choice is remembered. |
-| **Project previews** | Every project card shows a small animated mock-up built in HTML/CSS/SVG (no screenshots): Allin1Exam mock test, Allin1Book library shelf, Chemputer sodium atom, Air Defense radar, CampusX feed post, IPL client/server network, Sudoku King mid-game grid. Styles are under "PROJECT PREVIEWS" in `css/sections.css`. |
+| **Project previews** | Every project card shows a small animated mock-up built in HTML/CSS/SVG (no screenshots): Allin1Exam mock test, Allin1Book library shelf, Chemputer sodium atom, Air Defense radar, CampusX feed post, PromptCraft prompt and spinning wireframe model, IPL client/server network, Sudoku King mid-game grid. Styles are under "PROJECT PREVIEWS" in `css/sections.css`. |
 | **Focus view** | Any About / Experience / Project / Education / Story card opens full-screen (✕, Esc or click outside to close). Extra detail for that view lives in each card's hidden `.more` block in `index.html`. |
 | **Signature sections** | Preloader with the "Uk" element tile · scroll-drawn experience timeline with highlight filters · pinned horizontal project showcase with featured Allin1Exam (swipe on mobile) · Periodic Table of Skills · admission results · scroll-lit story quote |
 | **Accessibility** | Everything is readable without JS; `prefers-reduced-motion` gets a calm, static version |

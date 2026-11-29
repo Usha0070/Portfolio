@@ -212,6 +212,7 @@
 .el[data-g="tool"]{--c:var(--ba)}
 .el[data-g="teach"]{--c:var(--na)}
 .el[data-g="hw"]{--c:var(--cs)}
+.el[data-g="seo"]{--c:var(--ca)}
 .el-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .75s var(--ease),opacity .45s,filter .45s}
 .el.is-dim .el-inner{opacity:.16;filter:grayscale(1)}
 .el-face{position:absolute;inset:0;display:flex;flex-direction:column;padding:.6rem .7rem;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
@@ -567,6 +568,30 @@ a.p-media{color:var(--text);text-decoration:none} /* video previews are links: k
 @keyframes sdkType{0%,30%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1.5)}50%,100%{opacity:1;transform:scale(1)}}
 @keyframes sdkPop{0%,38%{opacity:0;transform:translate(-50%,4px)}48%{opacity:1}78%,100%{opacity:0;transform:translate(-50%,-14px)}}
 
+/* PromptCraft — a prompt being typed and a wireframe model turning on the stage */
+.art-3d{background:radial-gradient(circle at 76% 22%,rgba(var(--cs-rgb),.26),transparent 55%),radial-gradient(circle at 18% 86%,rgba(var(--k-rgb),.2),transparent 55%),var(--art-bg)}
+.pc-gen{display:inline-flex;align-items:center;gap:.35rem;color:var(--cs)}
+.pc-gen i{width:6px;height:6px;border-radius:50%;background:var(--cs);animation:live 1.6s infinite}
+.pc-prompt{display:flex;align-items:center;gap:.45rem;margin-top:.7rem;padding:.45rem .6rem;border-radius:9px;border:1px solid rgba(var(--cs-rgb),.45);background:rgba(var(--cs-rgb),.08);font:500 .7rem var(--f-mono);color:var(--text);white-space:nowrap;overflow:hidden}
+.pc-k{color:var(--cs)}
+.pc-type{display:inline-block;max-width:100%;overflow:hidden;border-right:2px solid var(--cs);padding-right:2px;animation:pcType 6s steps(24,end) infinite,caret .8s step-end infinite}
+@keyframes pcType{0%{max-width:0}40%,100%{max-width:100%}}
+@keyframes caret{50%{border-right-color:transparent}}
+.pc-stage{position:relative;display:grid;place-items:center;height:96px;margin:.5rem 0 .1rem;perspective:420px}
+.pc-cube{position:relative;width:48px;height:48px;transform-style:preserve-3d;animation:pcSpin 9s linear infinite}
+.pc-cube i{position:absolute;inset:0;border:1.5px solid var(--cs);background:rgba(var(--cs-rgb),.1);box-shadow:inset 0 0 14px rgba(var(--cs-rgb),.35)}
+.pc-cube i::after{content:'';position:absolute;inset:0;background:linear-gradient(45deg,transparent calc(50% - .75px),rgba(var(--cs-rgb),.7) 50%,transparent calc(50% + .75px))}
+.pc-cube .f1{transform:translateZ(24px)}
+.pc-cube .f2{transform:rotateY(180deg) translateZ(24px)}
+.pc-cube .f3{transform:rotateY(90deg) translateZ(24px)}
+.pc-cube .f4{transform:rotateY(-90deg) translateZ(24px)}
+.pc-cube .f5{transform:rotateX(90deg) translateZ(24px);border-color:var(--k)}
+.pc-cube .f6{transform:rotateX(-90deg) translateZ(24px)}
+@keyframes pcSpin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(1turn)}}
+.pc-floor{position:absolute;bottom:4px;left:50%;width:90px;height:16px;margin-left:-45px;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--cs-rgb),.4),transparent)}
+.mock-3d .mock-weak b{color:var(--cs)}
+@media(prefers-reduced-motion:reduce){.pc-type{animation:none;border-right:0}.pc-cube{animation:none;transform:rotateX(-22deg) rotateY(35deg)}}
+
 /* desktop pinned cards are tall: give the previews a little more room */
 @media(min-width:1024px) and (prefers-reduced-motion:no-preference){
   .sdk{width:min(66%,250px)}
@@ -574,7 +599,7 @@ a.p-media{color:var(--text);text-decoration:none} /* video previews are links: k
 }
 /* phones: a little wider so labels stay on one line */
 @media(max-width:600px){
-  .art-book .mock,.art-chem .mock,.art-feed .mock{width:86%;padding:.85rem .95rem}
+  .art-book .mock,.art-chem .mock,.art-feed .mock,.art-3d .mock{width:86%;padding:.85rem .95rem}
   .ch-row{gap:.75rem}
   .ch-cfg{white-space:nowrap}
   .bk-shelf{margin:.6rem 0 .55rem}
