@@ -568,6 +568,26 @@ a.p-media{color:var(--text);text-decoration:none} /* video previews are links: k
 @keyframes sdkType{0%,30%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1.5)}50%,100%{opacity:1;transform:scale(1)}}
 @keyframes sdkPop{0%,38%{opacity:0;transform:translate(-50%,4px)}48%{opacity:1}78%,100%{opacity:0;transform:translate(-50%,-14px)}}
 
+/* Question Portal — a question in the review queue: AI tags, A/R keys, then the approved stamp */
+.art-qb{background:radial-gradient(circle at 22% 22%,rgba(var(--ba-rgb),.22),transparent 55%),radial-gradient(circle at 84% 84%,rgba(var(--cu-rgb),.2),transparent 55%),var(--art-bg)}
+.qb-count{padding:.05rem .45rem;border-radius:999px;background:rgba(var(--na-rgb),.16);color:var(--na)}
+.qb-q{margin:.7rem 0 .55rem;font:600 .8rem/1.4 var(--f-body)}
+.qb-tags{display:flex;flex-wrap:wrap;gap:.3rem}
+.qb-tag{padding:.12rem .45rem;border-radius:6px;font:500 .58rem var(--f-mono);border:1px solid var(--line-2);color:var(--muted);opacity:0;animation:qbTag 6s var(--ease) infinite}
+.qb-tag.t1{animation-delay:.2s}.qb-tag.t2{animation-delay:.45s}.qb-tag.t3{animation-delay:.7s}
+.qb-ai{border-color:rgba(var(--cs-rgb),.55);color:var(--cs);animation-delay:.95s}
+@keyframes qbTag{0%{opacity:0;transform:translateY(4px)}8%,100%{opacity:1;transform:none}}
+.qb-acts{position:relative;display:flex;gap:.45rem;margin-top:.7rem}
+.qb-btn{display:inline-flex;align-items:center;gap:.35rem;padding:.25rem .55rem;border-radius:8px;font:600 .62rem var(--f-mono);border:1px solid var(--line-2)}
+.qb-btn kbd{font:700 .56rem var(--f-mono);padding:.02rem .28rem;border-radius:4px;background:rgba(var(--txt-rgb),.1)}
+.qb-ok{color:var(--ba);border-color:rgba(var(--ba-rgb),.5);animation:qbPress 6s var(--ease) infinite}
+.qb-no{color:var(--sr);border-color:rgba(var(--sr-rgb),.4)}
+@keyframes qbPress{0%,44%,56%,100%{background:transparent;transform:none}48%{background:rgba(var(--ba-rgb),.25);transform:scale(.94)}}
+.qb-stamp{position:absolute;right:0;top:50%;padding:.15rem .5rem;border:1.5px solid var(--ba);border-radius:6px;color:var(--ba);font:800 .64rem var(--f-mono);text-transform:uppercase;letter-spacing:.06em;opacity:0;transform:translateY(-50%) rotate(-8deg) scale(1.6);animation:qbStamp 6s var(--ease) infinite}
+@keyframes qbStamp{0%,48%{opacity:0;transform:translateY(-50%) rotate(-8deg) scale(1.6)}54%,90%{opacity:1;transform:translateY(-50%) rotate(-8deg) scale(1)}100%{opacity:0;transform:translateY(-50%) rotate(-8deg) scale(1)}}
+.mock-qb .mock-weak b{color:var(--ba)}
+@media(prefers-reduced-motion:reduce){.qb-tag{opacity:1;animation:none}.qb-stamp{opacity:1;animation:none;transform:translateY(-50%) rotate(-8deg)}}
+
 /* PromptCraft — a prompt being typed and a wireframe model turning on the stage */
 .art-3d{background:radial-gradient(circle at 76% 22%,rgba(var(--cs-rgb),.26),transparent 55%),radial-gradient(circle at 18% 86%,rgba(var(--k-rgb),.2),transparent 55%),var(--art-bg)}
 .pc-gen{display:inline-flex;align-items:center;gap:.35rem;color:var(--cs)}
@@ -599,7 +619,7 @@ a.p-media{color:var(--text);text-decoration:none} /* video previews are links: k
 }
 /* phones: a little wider so labels stay on one line */
 @media(max-width:600px){
-  .art-book .mock,.art-chem .mock,.art-feed .mock,.art-3d .mock{width:86%;padding:.85rem .95rem}
+  .art-book .mock,.art-chem .mock,.art-feed .mock,.art-3d .mock,.art-qb .mock{width:86%;padding:.85rem .95rem}
   .ch-row{gap:.75rem}
   .ch-cfg{white-space:nowrap}
   .bk-shelf{margin:.6rem 0 .55rem}
