@@ -103,7 +103,7 @@ portfolio/
 │   ├── github.js                   ← Live GitHub stats, heatmap, languages, repos
 │   └── sound.js                    ← Generative ambient music + UI sound effects
 └── assets/
-    ├── Usha_Khan_CV.pdf            ← The CV downloaded from the site
+    ├── Usha_Khan_CV_2026-11-30.pdf ← The CV downloaded from the site (source: cv/Usha_Khan_CV.html)
     ├── favicon-uk.ico / icon-32/48/180/192/512.png  ← "Uk" element-tile icons
     └── images/                     ← Photos used in About, Gallery and Education
 ```

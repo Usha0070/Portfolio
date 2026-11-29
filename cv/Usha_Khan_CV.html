@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex">
 <title>Md. Usha Khan — CV</title>
-<!-- Source of assets/Usha_Khan_CV_2026-11.pdf. To regenerate after editing:
+<!-- Source of assets/Usha_Khan_CV_2026-11-30.pdf. To regenerate after editing:
      chrome --headless=new --no-pdf-header-footer --print-to-pdf=assets/Usha_Khan_CV_<date>.pdf cv/Usha_Khan_CV.html
      (then point the CV links in index.html at the new file name — assets are cached for a year) -->
 <style>
@@ -12,7 +12,7 @@
   *{box-sizing:border-box;margin:0;padding:0}
   :root{--navy:#1F2E4D;--rule:#3B5BA5;--text:#1d2330;--muted:#5b6473;--link:#2B4C9B}
   html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  body{font:9pt/1.27 Arial,"Liberation Sans",Helvetica,sans-serif;color:var(--text)}
+  body{font:8.8pt/1.22 Arial,"Liberation Sans",Helvetica,sans-serif;color:var(--text)}
   a{color:inherit}
   header{background:var(--navy);color:#fff;text-align:center;padding:6pt 10pt 5pt}
   header h1{font-size:19pt;letter-spacing:.06em;font-weight:700;line-height:1.1}
@@ -20,7 +20,7 @@
   header .contact{font-size:8.6pt;margin-top:3pt}
   header .contact a{color:#fff}
   header .sep{color:#8E9BBB;margin:0 4pt}
-  section{margin-top:5.2pt}
+  section{margin-top:4.4pt}
   h2{font-size:9.6pt;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);border-bottom:1.3px solid var(--rule);padding-bottom:1.2pt;margin-bottom:2.2pt}
   p.sum{text-align:left}
   .item{margin-top:2.2pt}
@@ -48,7 +48,7 @@
 
 <section>
   <h2>Summary</h2>
-  <p class="sum">Computer Science and Engineering undergraduate at BUET with hands-on experience in full-stack web development, networked applications, embedded hardware and client software projects. Co-founder of Factorite, a software development venture; developer of the live Allin1Exam mock-test platform and its Allin1Book store; and creator of Chemputer Studio, Bangla chemistry simulations for SSC. Also taught Chemistry and ICT and built academic content for three Bangladeshi edtech platforms (2023–2026).</p>
+  <p class="sum">Computer Science and Engineering undergraduate at BUET with hands-on experience in full-stack web development, analytics and SEO, networked applications and embedded hardware. Co-founder of Factorite; developer of the live Allin1Exam exam platform, its Question Portal and the Allin1Book store; creator of Chemputer Studio. Also taught Chemistry and ICT and built academic content for three Bangladeshi edtech platforms (2023–2026).</p>
 </section>
 
 <section>
@@ -57,8 +57,7 @@
     <div class="row"><span><b>Co-founder</b><span class="bar">|</span>Factorite, Bangladesh</span><span class="when">Aug 2026 – Present</span></div>
     <ul>
       <li>Co-founded a software venture with university peers to deliver client software and build digital products</li>
-      <li>Contribute to client projects, from requirements to implementation, with cybersecurity and design teammates</li>
-      <li>Help build the venture’s technical and business foundation: delivery, products and client collaboration</li>
+      <li>Deliver client projects from requirements to implementation, with analytics and SEO (GA4, Clarity, Search Console) built in</li>
     </ul>
   </div>
 </section>
@@ -76,8 +75,7 @@
   <div class="item">
     <div class="row"><span><b>Chemistry &amp; ICT Research Associate &amp; Instructor</b><span class="bar">|</span>Utkorsho (Onnorokom Edtech Ltd.)</span><span class="when">Jul 2023 – Apr 2025</span></div>
     <ul>
-      <li>Developed Chemistry and ICT content for academic and admission programs; ran live and recorded classes</li>
-      <li>Delivered short video lectures; prepared problem sets, presentation slides and examination materials</li>
+      <li>Developed Chemistry and ICT content, ran live and recorded classes, and prepared problem sets and exams</li>
     </ul>
   </div>
 </section>
@@ -85,14 +83,16 @@
 <section>
   <h2>Selected Projects</h2>
   <div class="item">
-    <div class="row"><span><b>Allin1Exam &amp; Allin1Book — Exam Prep Platform and Book Store</b><span class="tech">Live</span></span><span class="links"><a href="https://allin1exam.com/">allin1exam.com</a> · <a href="https://allin1book.com/">allin1book.com</a></span></div>
+    <div class="row"><span><b>Allin1Exam &amp; Question Portal — Exam Platform and Question Bank</b><span class="tech">Next.js, Express, Prisma, Claude API</span></span><span class="links"><a href="https://allin1exam.com/">allin1exam.com</a></span></div>
     <ul>
-      <li>Mock tests for SSC, HSC and BUET, medical and university admission, with weak-topic diagnosis and daily practice sets</li>
-      <li>Allin1Exam: Next.js 16 student site, Vite back office and Express 5 API in a pnpm monorepo on the Question Portal's PostgreSQL database; GitHub Actions CI, load-tested live exams; GA4, Meta Pixel and Microsoft Clarity with privacy masking</li>
-      <li>Question Portal (350 of 531 commits): question bank and exam builder with role-scoped access, bulk CSV import, AI tagging via the Claude API and printable exam sets</li>
-      <li>Companion store for eBooks, books and stationery on the same account, with a digital library and course bundles</li>
-      <li>Built Allin1Book end to end: NestJS 11 API, Next.js 15 storefront, Prisma 6 and PostgreSQL 16, deployed on a Linux VPS with Nginx and pm2</li>
+      <li>Live mock tests for SSC, HSC and admission: weak-topic diagnosis, live exams with leaderboards, daily practice and study plans</li>
+      <li>pnpm monorepo (Next.js site, Vite back office, Express API) with CI and load-tested live exams; GA4, Meta Pixel and Clarity</li>
+      <li>Question Portal (350 of 531 commits): role-scoped question bank, bulk CSV import, AI tagging via the Claude API, printable exam sets</li>
     </ul>
+  </div>
+  <div class="item">
+    <div class="row"><span><b>Allin1Book — eBook, Book &amp; Stationery Store</b><span class="tech">NestJS 11, Next.js 15, Prisma 6, PostgreSQL 16, Docker</span></span><span class="links"><a href="https://allin1book.com/">allin1book.com</a></span></div>
+    <ul><li>Built end to end: one account with Allin1Exam, watermarked eBook reader, admin and publisher portals; VPS with Nginx, pm2</li></ul>
   </div>
   <div class="item">
     <div class="row"><span><b>Chemputer Studio — Bangla Chemistry Simulations</b><span class="tech">Astro, React 19, TypeScript, Tailwind CSS, Vitest, Playwright</span></span><span class="links"><a href="https://chemputer-educational-webapps.vercel.app">Live</a></span></div>
@@ -100,7 +100,7 @@
   </div>
   <div class="item">
     <div class="row"><span><b>Air Defense System Prototype — Microcontroller Project</b><span class="tech">ATmega, ESP32, ToF sensors, camera module</span></span><span class="links"><a href="https://www.youtube.com/watch?v=d3p7Y_3P3T4">Demo</a></span></div>
-    <ul><li>Team of three: sensors detect an object, an alarm sounds, a camera gives feedback and a turret intercepts it</li><li>My part: sourcing and testing every component, soldering the circuits and building the frame</li></ul>
+    <ul><li>Team of three: ToF detection, alarm, live camera and a turret; my part was components, soldering and the frame</li></ul>
   </div>
   <div class="item">
     <div class="row"><span><b>CampusX — University Social Platform</b><span class="tech">React 19, Vue 3, Express 5, PostgreSQL, JWT</span></span><span class="links"><a href="https://youtu.be/g8KMoTC5_yY">Demo</a></span></div>
